@@ -307,7 +307,7 @@ function calcDaySummary(entries,daySeconds,dayKm,goal){
     return {platform:p,total:list.reduce((n,e)=>n+e.amount,0),count:deliveryCount(list)};
   }).filter(x=>x.count>0||x.total>0);
   const best=byPlatform.reduce((b,x)=>!b||x.total>b.total?x:b,null);
-  return {total,count,byPlatform,perHour:daySeconds>0?total/(daySeconds/3600):null,km:dayKm,goalMet:total>=goal,missing:Math.max(0,goal-total),bestPlatform:best?best.platform:null,bestTotal:best?best.total:0};
+  return {total,count,byPlatform,perHour:daySeconds>=60?total/(daySeconds/3600):null,km:dayKm,goalMet:total>=goal,missing:Math.max(0,goal-total),bestPlatform:best?best.platform:null,bestTotal:best?best.total:0};
 }
 function daySummaryFor(dayKey){
   const journeys=db.journeys.filter(j=>localDay(j.startedAt)===dayKey);
